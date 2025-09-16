@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="bp" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.ventasropa.controller.MainController">
+    <top>
+        <MenuBar fx:id="menuBar" BorderPane.alignment="CENTER">
+            <menus>
+                <Menu mnemonicParsing="false" text="Productos">
+                    <items>
+                        <MenuItem fx:id="menuProductos" mnemonicParsing="false" text="Gestión de Productos" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Clientes">
+                    <items>
+                        <MenuItem fx:id="menuClientes" mnemonicParsing="false" text="Gestión de Clientes" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Ventas">
+                    <items>
+                        <MenuItem fx:id="menuVentas" mnemonicParsing="false" text="Punto de Venta" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Sistema">
+                    <items>
+                        <MenuItem fx:id="menuSalir" mnemonicParsing="false" text="Salir" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+    <center>
+        <TabPane fx:id="tabPane" prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+            <tabs>
+                <Tab text="Bienvenido">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                            <children>
+                                <Label layoutX="400.0" layoutY="200.0" prefHeight="17.0" prefWidth="200.0" text="Sistema de Ventas de Ropa - DMP Store" />
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

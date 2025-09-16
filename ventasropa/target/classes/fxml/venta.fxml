@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane maxHeight="1.7976931348623157E308" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.ventasropa.controller.VentaController">
+    <children>
+        <VBox layoutX="14.0" layoutY="14.0" maxHeight="1.7976931348623157E308" spacing="10.0" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="5.0">
+            <children>
+                <!-- Encabezado -->
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Label text="Punto de Venta">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                        <Label text="Venta N°:" />
+                        <Label fx:id="lblNumeroVenta" text="V20240101001">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <Button fx:id="btnNuevaVenta" mnemonicParsing="false" onAction="#nuevaVenta" text="Nueva Venta" />
+                    </children>
+                </HBox>
+
+                <!-- Sección Cliente -->
+                <VBox spacing="10.0">
+                    <children>
+                        <Label text="Información del Cliente">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <HBox spacing="10.0">
+                            <children>
+                                <Label text="DNI:" />
+                                <TextField fx:id="txtDniCliente" prefWidth="120.0" />
+                                <Button fx:id="btnBuscarCliente" mnemonicParsing="false" onAction="#buscarCliente" text="Buscar" />
+                                <Label text="Cliente:" />
+                                <TextField fx:id="txtNombreCliente" editable="false" prefWidth="250.0" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Sección Productos -->
+                <VBox spacing="10.0">
+                    <children>
+                        <Label text="Agregar Productos">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <HBox spacing="10.0">
+                            <children>
+                                <Label text="Código:" />
+                                <TextField fx:id="txtCodigoProducto" prefWidth="100.0" />
+                                <Button fx:id="btnBuscarProducto" mnemonicParsing="false" onAction="#buscarProducto" text="Buscar" />
+                                <Label text="Producto:" />
+                                <TextField fx:id="txtNombreProducto" editable="false" prefWidth="200.0" />
+                                <Label text="Precio:" />
+                                <TextField fx:id="txtPrecioProducto" editable="false" prefWidth="80.0" />
+                                <Label text="Cantidad:" />
+                                <TextField fx:id="txtCantidad" prefWidth="60.0" text="1" />
+                                <Button fx:id="btnAgregarProducto" mnemonicParsing="false" onAction="#agregarProducto" text="Agregar" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Tabla de Detalle -->
+                <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label text="Detalle de la Venta">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <TableView fx:id="tableDetalle" prefHeight="300.0" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colProducto" prefWidth="200.0" text="Producto" />
+                                <TableColumn fx:id="colCantidad" prefWidth="80.0" text="Cantidad" />
+                                <TableColumn fx:id="colPrecio" prefWidth="100.0" text="Precio Unit." />
+                                <TableColumn fx:id="colSubtotal" prefWidth="100.0" text="Subtotal" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+
+                <!-- Totales y Botones -->
+                <HBox spacing="20.0">
+                    <children>
+                        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <Label text="Subtotal:" />
+                                        <Label fx:id="lblSubtotal" text="0.00">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <Label text="IGV (18%):" />
+                                        <Label fx:id="lblIgv" text="0.00">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <Label text="TOTAL:" />
+                                        <Label fx:id="lblTotal" text="0.00">
+                                            <font>
+                                                <Font name="System Bold" size="18.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0">
+                            <children>
+                                <Button fx:id="btnProcesarVenta" mnemonicParsing="false" onAction="#procesarVenta" prefWidth="150.0" text="PROCESAR VENTA">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Button>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+        </VBox>
+    </children>
+</AnchorPane>
